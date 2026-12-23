@@ -1,0 +1,68 @@
+/*
+ * Calm Space — page background only
+ * Apply .calm-space-page-background to each page-level root container.
+ * This file intentionally defines no typography, spacing, layout, components,
+ * borders, shadows, buttons, cards, or animation.
+ */
+:root {
+  --cs-bg-cream: #FFF5E6;
+  --cs-bg-apricot: #FEE4C3;
+  --cs-bg-warm-white: #FFFAF8;
+  --cs-bg-pink: #FBC9C9;
+  --cs-bg-soft-rose: #F7D6E2;
+  --cs-bg-lavender: #F0EFF8;
+  --cs-bg-ice-blue: #DDF2FC;
+  --cs-bg-cyan: #C4F5FC;
+  --cs-bg-white: #FFFFFF;
+}
+
+.calm-space-page-background {
+  background-color: var(--cs-bg-white);
+  background-image:
+    /* Bottom-center ice-blue veil. */
+    radial-gradient(
+      ellipse 54% 37% at 57% 102%,
+      rgba(221, 242, 252, 0.45) 0%,
+      rgba(221, 242, 252, 0) 100%
+    ),
+    /* Broad aqua bloom at the lower-right. */
+    radial-gradient(
+      ellipse 72% 51% at 92% 91%,
+      rgba(151, 236, 247, 0.85) 0%,
+      rgba(196, 245, 252, 0) 100%
+    ),
+    /* Pale lavender neutralization toward the lower-left. */
+    radial-gradient(
+      ellipse 42% 24% at 8% 70%,
+      rgba(240, 239, 248, 0.52) 0%,
+      rgba(240, 239, 248, 0) 100%
+    ),
+    /* A soft rose transition below the main pink field. */
+    radial-gradient(
+      ellipse 50% 30% at 35% 61%,
+      rgba(247, 220, 232, 0.16) 0%,
+      rgba(247, 220, 232, 0) 100%
+    ),
+    /* Main left-middle pink field — preserve this visibly. */
+    radial-gradient(
+      ellipse 66% 35% at 7% 40%,
+      rgba(255, 200, 205, 0.77) 0%,
+      rgba(255, 200, 205, 0) 100%
+    ),
+    /* Warm apricot light around the upper-left / upper-center. */
+    radial-gradient(
+      ellipse 60% 29% at 35% 12%,
+      rgba(255, 218, 175, 0.82) 0%,
+      rgba(255, 218, 175, 0) 100%
+    ),
+    /* Neutral base: creamy upper-left to cool near-white lower-right. */
+    linear-gradient(
+      145deg,
+      #FFF6E8 0%,
+      #FFFAF8 43%,
+      #F6F7FC 72%,
+      #DCF5FA 100%
+    );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}

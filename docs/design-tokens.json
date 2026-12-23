@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "visualSystem": "Calm Space UI/UX (reconstruction)",
+    "version": "3.0.0",
+    "source": [
+      "calm-space-visual-system/calm-space-visual-system.md",
+      "calm-space-visual-system/calm-space-design-tokens.json"
+    ],
+    "note": "复刻标定值，不是原 App 源设计令牌；历史版本：v1 原生 / v2 Ahead UI/UX。"
+  },
+  "frame": { "width": 390, "height": 844, "unit": "pt" },
+  "spacing": [4, 8, 12, 16, 20, 24, 32, 40, 48],
+  "radius": { "xs": 8, "sm": 12, "md": 18, "lg": 24, "xl": 32, "pill": 999 },
+  "colors": {
+    "ink": { "primary": "#111A19", "secondary": "#65716F", "tertiary": "#8A9592" },
+    "surface": { "white": "#FFFFFF", "soft": "#F8FCFB", "card": "rgba(255,255,255,0.92)", "floating": "rgba(255,255,255,0.94)" },
+    "accent": { "sky": "#7BD2EA", "skySoft": "#DDF4F7", "mint": "#43C99C", "teal": "#198C78", "peach": "#F6D6B9", "pink": "#F5C7CB" },
+    "mood": { "yellow": "#F4D84D", "lime": "#A7CD55", "blue": "#7FA6E8", "green": "#59B968" },
+    "line": { "subtle": "#E7EFED" },
+    "gradient": {
+      "appBackground": "linear-gradient(155deg, #F8E4C8 0%, #E5F4F2 48%, #DDF6F4 100%)",
+      "warmGlow": "rgba(255,222,178,0.78)",
+      "coolGlow": "rgba(181,235,245,0.62)"
+    }
+  },
+  "typography": {
+    "fontEditorial": "Georgia, Times New Roman, Songti SC, Noto Serif SC, serif",
+    "fontUI": "-apple-system, BlinkMacSystemFont, SF Pro Text, Inter, Helvetica Neue, sans-serif",
+    "display": "30/36 700 editorial", "h1": "26/32 700 editorial", "h2": "21/27 600 editorial",
+    "h3": "17/22 600 editorial", "body": "14/20 400", "label": "12/16 600", "caption": "11/14 400", "button": "14/18 600"
+  },
+  "shadow": {
+    "card": "0 5px 18px rgba(45, 95, 90, 0.055)",
+    "float": "0 8px 24px rgba(40, 85, 80, 0.09)",
+    "button": "0 2px 5px rgba(0, 0, 0, 0.08)"
+  },
+  "motion": { "press": "100-140ms ease-out", "page": "220-280ms ease-out", "breathe": "3-5s 2-4px", "chart": "350-500ms ease-out" }
+}

@@ -1,0 +1,18 @@
+{
+  "relationship":{"start":"2024-03","stage":"恋爱中","observedDays":312,"recordCount":23,"patternCount":4},
+  "events":[
+    {"id":"e1","date":"2026-08-10","title":"临时取消约会","topic":"陪伴","emotion":["失望"],"text":"约好了7点吃饭，6点半说临时加班，这个月第二次临时取消。"},
+    {"id":"e2","date":"2026-06-08","title":"冲突后再次减少沟通","topic":"沟通","emotion":["不安"]},
+    {"id":"e3","date":"2026-04-27","title":"说会解释但没有后续","topic":"承诺","emotion":["失望"]},
+    {"id":"e4","date":"2026-03-11","title":"再次临时改变计划","topic":"陪伴","emotion":["失望"]},
+    {"id":"e5","date":"2026-01-15","title":"冲突后超过一天没沟通","topic":"沟通","emotion":["焦虑"]},
+    {"id":"e6","date":"2025-11-02","title":"答应的事没有做到","topic":"承诺","emotion":["委屈"]},
+    {"id":"e7","date":"2025-09-18","title":"临时取消约会","topic":"陪伴","emotion":["失望"]}
+  ],
+  "patterns":[
+    {"id":"p1","topic":"承诺","title":"承诺兑现不足","count":5,"duration":"7个月","confidence":0.72,"trend":"上升"},
+    {"id":"p2","topic":"沟通","title":"冲突后回避","count":3,"duration":"6个月","confidence":0.68,"trend":"关注"},
+    {"id":"p3","topic":"陪伴","title":"临时改变计划","count":3,"duration":"4个月","confidence":0.71,"trend":"改善"}
+  ],
+  "realityCheck":{"type":"IDEALIZATION_GAP","current":"其实他从来不会冷处理","historical":["冲突后超过一天没沟通","冲突后再次减少沟通","说会解释但没有后续"]}
+}

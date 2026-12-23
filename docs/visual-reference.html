@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://unpkg.com" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://unpkg.com/@fortawesome/fontawesome-free@6.7.2/js/all.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    * {
+      scrollbar-width: none;
+      scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+    }
+  </style>
+</head>
+
+<body class="bg-[#F0EDE8] font-sans antialiased">
+
+<link rel="stylesheet" href="https://fonts.googleapis.cn/css2?family=Noto+Sans+SC:wght@400;500;600&display=swap" />
+
+<style type="text/tailwindcss">
+  @theme {
+    --color-ink-900: #25232A;
+    --color-ink-600: #6F6A76;
+    --color-canvas-50: #FAF8F6;
+    --color-surface-0: #FFFFFF;
+    --color-lavender-500: #8B7CF6;
+    --color-lavender-100: #EEEAFE;
+    --color-rose-400: #D88A9A;
+    --color-amber-400: #D6A34A;
+    --color-green-500: #6FA58A;
+    --color-red-500: #C76B73;
+  }
+
+  @keyframes pulse-step {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<style>
+  * { font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif; }
+  .phone-frame { width: 390px; height: 844px; border-radius: 40px; overflow: hidden; position: relative; box-shadow: 0 25px 60px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.04); }
+  .phone-frame::-webkit-scrollbar { display: none; }
+  .screen-inner { width: 390px; height: 844px; overflow-y: auto; position: relative; scrollbar-width: none; }
+  .screen-inner::-webkit-scrollbar { display: none; }
+  .pulse-anim { animation: pulse-step 1.5s ease-in-out infinite; }
+  .fade-in-anim { animation: fade-in 0.6s ease-out both; }
+  .nav-link { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; padding: 6px 0; min-width: 56px; }
+  .nav-link.active { color: #8B7CF6; }
+  .nav-link:not(.active) { color: #6F6A76; }
+</style>
+
+<!-- Desktop Layout -->
+<div class="min-h-screen flex">
+  <!-- Sidebar Navigation -->
+  <aside class="fixed left-0 top-0 h-screen w-[220px] bg-white border-r border-gray-100 p-6 overflow-y-auto z-50">
+    <div class="mb-8">
+      <h1 class="text-[18px] font-semibold text-ink-900">Mirror AI</h1>
+      <p class="text-[12px] text-ink-600 mt-1">Design System & Screens</p>
+    </div>
+    <nav class="space-y-1">
+      <a href="#design-system" class="block px-3 py-2 text-[13px] font-medium text-lavender-500 bg-lavender-100 rounded-lg">Design System</a>
+      <a href="#p01" class="block px-3 py-2 text-[13px] text-ink-600 hover:bg-gray-50 rounded-lg">P01 Onboarding</a>
+      <a href="#p02" class="block px-3 py-2 text-[13px] text-ink-600 hover:bg-gray-50 rounded-lg">P02 Relationship Setup</a>
+      <a href="#p03" class="block px-3 py-2 text-[13px] text-ink-600 hover:bg-gray-50 rounded-lg">P03 Home</a>
+      <a href="#p04" class="block px-3 py-2 text-[13px] text-ink-600 hover:bg-gray-50 rounded-lg">P04 Record</a>
+      <a href="#p05" class="block px-3 py-2 text-[13px] text-ink-600 hover:bg-gray-50 rounded-lg">P05 Processing</a>
+      <a href="#p06" class="block px-3 py-2 text-[13px] text-ink-600 hover:bg-gray-50 rounded-lg">P06 AI Insight</a>
+      <a href="#p07" class="block px-3 py-2 text-[13px] text-ink-600 hover:bg-gray-50 rounded-lg">P07 Timeline</a>
+      <a href="#p08" class="block px-3 py-2 text-[13px] text-ink-600 hover:bg-gray-50 rounded-lg">P08 Pattern Detail</a>
+      <a href="#p09" class="block px-3 py-2 text-[13px] text-ink-600 hover:bg-gray-50 rounded-lg">P09 Reality Check</a>
+      <a href="#p10" class="block px-3 py-2 text-[13px] text-ink-600 hover:bg-gray-50 rounded-lg">P10 Risk Insight</a>
+      <a href="#p11" class="block px-3 py-2 text-[13px] text-ink-600 hover:bg-gray-50 rounded-lg">P11 Report</a>
+      <a href="#p12" class="block px-3 py-2 text-[13px] text-ink-600 hover:bg-gray-50 rounded-lg">P12 Year Review</a>
+      <a href="#p13" class="block px-3 py-2 text-[13px] text-ink-600 hover:bg-gray-50 rounded-lg">P13 Me & Privacy</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="ml-[220px] flex-1 py-16 px-12">
+
+    <!-- ========== DESIGN SYSTEM ========== -->
+    <section id="design-system" class="max-w-[1100px] mx-auto mb-24">
+      <h2 class="text-[28px] font-semibold text-ink-900 mb-2">Design System</h2>
+      <p class="text-[14px] text-ink-600 mb-10">Mirror AI — AI Relationship Intelligence System</p>
+
+      <!-- Colors -->
+      <div class="mb-12">
+        <h3 class="text-[18px] font-semibold text-ink-900 mb-4">Colors</h3>
+        <div class="grid grid-cols-5 gap-4">
+          <div><div class="w-full h-16 rounded-xl bg-ink-900"></div><p class="text-[12px] mt-2 text-ink-600">Ink 900<br>#25232A</p></div>
+          <div><div class="w-full h-16 rounded-xl bg-ink-600"></div><p class="text-[12px] mt-2 text-ink-600">Ink 600<br>#6F6A76</p></div>
+          <div><div class="w-full h-16 rounded-xl bg-canvas-50 border border-gray-200"></div><p class="text-[12px] mt-2 text-ink-600">Canvas 50<br>#FAF8F6</p></div>
+          <div><div class="w-full h-16 rounded-xl bg-surface-0 border border-gray-200"></div><p class="text-[12px] mt-2 text-ink-600">Surface 0<br>#FFFFFF</p></div>
+          <div><div class="w-full h-16 rounded-xl bg-lavender-500"></div><p class="text-[12px] mt-2 text-ink-600">Lavender 500<br>#8B7CF6</p></div>
+          <div><div class="w-full h-16 rounded-xl bg-lavender-100"></div><p class="text-[12px] mt-2 text-ink-600">Lavender 100<br>#EEEAFE</p></div>
+          <div><div class="w-full h-16 rounded-xl bg-rose-400"></div><p class="text-[12px] mt-2 text-ink-600">Rose 400<br>#D88A9A</p></div>
+          <div><div class="w-full h-16 rounded-xl bg-amber-400"></div><p class="text-[12px] mt-2 text-ink-600">Amber 400<br>#D6A34A</p></div>
+          <div><div class="w-full h-16 rounded-xl bg-green-500"></div><p class="text-[12px] mt-2 text-ink-600">Green 500<br>#6FA58A</p></div>
+          <div><div class="w-full h-16 rounded-xl bg-red-500"></div><p class="text-[12px] mt-2 text-ink-600">Red 500<br>#C76B73</p></div>
+        </div>
+      </div>
+
+      <!-- Typography -->
+      <div class="mb-12">
+        <h3 class="text-[18px] font-semibold text-ink-900 mb-4">Typography</h3>
+        <div class="space-y-4 bg-white rounded-2xl p-6">
+          <div class="flex items-baseline gap-6"><span class="text-[12px] text-ink-600 w-20 shrink-0">Display</span><span class="text-[28px] leading-[34px] font-semibold text-ink-900">28/34 Semibold</span></div>
+          <div class="flex items-baseline gap-6"><span class="text-[12px] text-ink-600 w-20 shrink-0">H1</span><span class="text-[24px] leading-[30px] font-semibold text-ink-900">24/30 Semibold</span></div>
+          <div class="flex items-baseline gap-6"><span class="text-[12px] text-ink-600 w-20 shrink-0">H2</span><span class="text-[18px] leading-[24px] font-semibold text-ink-900">18/24 Semibold</span></div>
+          <div class="flex items-baseline gap-6"><span class="text-[12px] text-ink-600 w-20 shrink-0">Body</span><span class="text-[16px] leading-[24px] text-ink-900">16/24 Regular</span></div>
+          <div class="flex items-baseline gap-6"><span class="text-[12px] text-ink-600 w-20 shrink-0">Small</span><span class="text-[14px] leading-[20px] text-ink-600">14/20 Regular</span></div>
+          <div class="flex items-baseline gap-6"><span class="text-[12px] text-ink-600 w-20 shrink-0">Caption</span><span class="text-[12px] leading-[16px] font-medium text-ink-600">12/16 Medium</span></div>
+          <div class="flex items-baseline gap-6"><span class="text-[12px] text-ink-600 w-20 shrink-0">Button</span><span class="text-[15px] leading-[20px] font-semibold text-lavender-500">15/20 Semibold</span></div>
+        </div>
+      </div>
+
+      <!-- Components -->
+      <div class="mb-12">
+        <h3 class="text-[18px] font-semibold text-ink-900 mb-4">Components</h3>
+        <div class="grid grid-cols-2 gap-6">
+          <!-- Buttons -->
+          <div class="bg-white rounded-2xl p-6">
+            <p class="text-[12px] font-medium text-ink-600 mb-4">Buttons</p>
+            <div class="space-y-3">
+              <button class="w-full h-[48px] bg-lavender-500 text-white text-[15px] font-semibold rounded-[16px]">Primary Button</button>
+              <button class="w-full h-[48px] bg-surface-0 border-2 border-lavender-500 text-lavender-500 text-[15px] font-semibold rounded-[16px]">Secondary Button</button>
+              <button class="w-full h-[44px] text-lavender-500 text-[15px] font-semibold">Ghost Button</button>
+            </div>
+          </div>
+
+          <!-- AI Insight Card -->
+          <div class="bg-white rounded-2xl p-6">
+            <p class="text-[12px] font-medium text-ink-600 mb-4">AI Insight Card</p>
+            <div class="bg-lavender-100 rounded-[16px] p-4 relative">
+              <span class="absolute top-3 right-3 text-[10px] font-semibold text-lavender-500 bg-white px-2 py-0.5 rounded-full">AI</span>
+              <p class="text-[14px] leading-[20px] text-ink-900 pr-10">在过去3个月中，"临时取消计划"的情况出现了3次，每次你的感受都是失望。</p>
+              <a class="text-[13px] text-lavender-500 font-medium mt-3 inline-block">查看证据 →</a>
+            </div>
+          </div>
+
+          <!-- Timeline Row -->
+          <div class="bg-white rounded-2xl p-6">
+            <p class="text-[12px] font-medium text-ink-600 mb-4">Timeline Row</p>
+            <div class="space-y-0">
+              <div class="flex items-start gap-3 py-3 border-b border-gray-100">
+                <div class="w-2 h-2 rounded-full bg-rose-400 mt-2 shrink-0"></div>
+                <div class="flex-1">
+                  <p class="text-[16px] leading-[24px] text-ink-900">临时取消约会</p>
+                  <p class="text-[12px] text-ink-600 mt-0.5">2025-09-18 · 陪伴 · 失望</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 py-3">
+                <div class="w-2 h-2 rounded-full bg-rose-400 mt-2 shrink-0"></div>
+                <div class="flex-1">
+                  <p class="text-[16px] leading-[24px] text-ink-900">答应的事没有做到</p>
+                  <p class="text-[12px] text-ink-600 mt-0.5">2025-11-02 · 承诺 · 委屈</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pattern Chips & Trend -->
+          <div class="bg-white rounded-2xl p-6">
+            <p class="text-[12px] font-medium text-ink-600 mb-4">Pattern Chips & Trend</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1.5 bg-lavender-100 text-lavender-500 text-[13px] font-medium rounded-full">沟通</span>
+              <span class="px-3 py-1.5 bg-lavender-100 text-lavender-500 text-[13px] font-medium rounded-full">承诺</span>
+              <span class="px-3 py-1.5 bg-lavender-100 text-lavender-500 text-[13px] font-medium rounded-full">陪伴</span>
+              <span class="px-3 py-1.5 bg-lavender-100 text-lavender-500 text-[13px] font-medium rounded-full">冲突修复</span>
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-center gap-2"><span class="text-green-500 text-[14px]">↑</span><span class="text-[14px] text-green-500 font-medium">改善中</span></div>
+              <div class="flex items-center gap-2"><span class="text-ink-600 text-[14px]">→</span><span class="text-[14px] text-ink-600 font-medium">稳定</span></div>
+              <div class="flex items-center gap-2"><span class="text-rose-400 text-[14px]">↓</span><span class="text-[14px] text-rose-400 font-medium">需要关注</span></div>
+            </div>
+          </div>
+
+          <!-- Reality Check Card -->
+          <div class="bg-white rounded-2xl p-6">
+            <p class="text-[12px] font-medium text-ink-600 mb-4">Reality Check Card</p>
+            <div class="border-l-4 border-amber-400 bg-canvas-50 rounded-r-[12px] p-4">
+              <p class="text-[16px] font-semibold text-ink-900 mb-2">我注意到一个值得回看的地方</p>
+              <p class="text-[14px] text-ink-600 leading-[20px]">你之前的记录和这次描述有些不同</p>
+              <div class="flex gap-2 mt-3">
+                <button class="px-3 py-1.5 bg-white text-[12px] text-ink-900 rounded-lg border border-gray-200">查看相关记录</button>
+                <button class="px-3 py-1.5 bg-white text-[12px] text-ink-900 rounded-lg border border-gray-200">纠正</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Nav -->
+          <div class="bg-white rounded-2xl p-6">
+            <p class="text-[12px] font-medium text-ink-600 mb-4">Bottom Navigation</p>
+            <div class="bg-canvas-50 rounded-[20px] p-3">
+              <div class="flex justify-around items-center h-[56px]">
+                <div class="nav-link active"><i class="fa-solid fa-house text-[18px]"></i><span>首页</span></div>
+                <div class="nav-link"><i class="fa-solid fa-pen-to-square text-[18px]"></i><span>记录</span></div>
+                <div class="nav-link"><i class="fa-solid fa-lightbulb text-[18px]"></i><span>洞察</span></div>
+                <div class="nav-link"><i class="fa-solid fa-chart-line text-[18px]"></i><span>报告</span></div>
+                <div class="nav-link"><i class="fa-solid fa-user text-[18px]"></i><span>我</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Input Composer -->
+          <div class="bg-white rounded-2xl p-6">
+            <p class="text-[12px] font-medium text-ink-600 mb-4">Input Composer</p>
+            <div class="border border-gray-200 rounded-[16px] p-4">
+              <div class="h-[80px] text-[16px] text-ink-600 leading-[24px]">今天和他约好了晚饭，但是他临时说加班...</div>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-100">
+                <div class="flex gap-4">
+                  <i class="fa-solid fa-microphone text-[18px] text-ink-600"></i>
+                  <i class="fa-solid fa-image text-[18px] text-ink-600"></i>
+                </div>
+                <button class="px-5 py-2 bg-lavender-500 text-white text-[14px] font-semibold rounded-[12px]">保存</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Processing Indicator -->
+          <div class="bg-white rounded-2xl p-6">
+            <p class="text-[12px] font-medium text-ink-600 mb-4">Processing Indicator</p>
+            <div class="flex items-center gap-3">
+              <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-full bg-lavender-500 flex items-center justify-center"><i class="fa-solid fa-check text-white text-[10px]"></i></div>
+                <span class="text-[13px] text-ink-900 font-medium">提取事件</span>
+              </div>
+              <div class="w-6 h-px bg-gray-200"></div>
+              <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-full bg-lavender-500 flex items-center justify-center pulse-anim"><div class="w-2 h-2 bg-white rounded-full"></div></div>
+                <span class="text-[13px] text-lavender-500 font-medium">回看历史</span>
+              </div>
+              <div class="w-6 h-px bg-gray-200"></div>
+              <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center"><span class="text-[10px] text-ink-600">3</span></div>
+                <span class="text-[13px] text-ink-600">更新记忆</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SCREENS ========== -->
+    <div class="max-w-[1100px] mx-auto space-y-20">
+
+      <!-- P01 — Onboarding -->
+      <section id="p01">
+        <h3 class="text-[14px] font-medium text-ink-600 mb-4">P01 — Onboarding</h3>
+        <div class="phone-frame bg-canvas-50 mx-auto">
+          <div class="screen-inner flex flex-col items-center justify-center px-[20px]">
+            <div class="text-center">
+              <div class="text-[32px] font-semibold text-lavender-500 mb-2">Mirror AI</div>
+              <p class="text-[14px] text-ink-600 mb-12">你的关系，长期观察</p>
+
+              <div class="space-y-6 mb-16 text-left max-w-[280px] mx-auto">
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-full bg-lavender-100 flex items-center justify-center shrink-0"><span class="text-[18px]">🔒</span></div>
+                  <div><p class="text-[16px] font-semibold text-ink-900">私密记录</p><p class="text-[14px] text-ink-600 mt-0.5">所有数据本地存储，端到端加密</p></div>
+                </div>
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-full bg-lavender-100 flex items-center justify-center shrink-0"><span class="text-[18px]">🧠</span></div>
+                  <div><p class="text-[16px] font-semibold text-ink-900">长期记忆</p><p class="text-[14px] text-ink-600 mt-0.5">跨越数月的行为模式识别</p></div>
+                </div>
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-full bg-lavender-100 flex items-center justify-center shrink-0"><span class="text-[18px]">🔍</span></div>
+                  <div><p class="text-[16px] font-semibold text-ink-900">客观观察</p><p class="text-[14px] text-ink-600 mt-0.5">基于你的记录，而非主观判断</p></div>
+                </div>
+              </div>
+
+              <p class="text-[12px] text-ink-600 mb-6 leading-[18px]">你的记录只属于你，不与任何人共享</p>
+              <button class="w-full h-[48px] bg-lavender-500 text-white text-[15px] font-semibold rounded-[16px]">开始</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- P02 — Relationship Setup -->
+      <section id="p02">
+        <h3 class="text-[14px] font-medium text-ink-600 mb-4">P02 — Relationship Setup</h3>
+        <div class="phone-frame bg-canvas-50 mx-auto">
+          <div class="screen-inner px-[20px] pt-[60px]">
+            <h1 class="text-[24px] leading-[30px] font-semibold text-ink-900 mb-2">告诉我一点背景</h1>
+            <p class="text-[14px] text-ink-600 mb-8">这些信息帮助 Mirror AI 更好地理解你的情况</p>
+
+            <!-- Date -->
+            <div class="mb-6">
+              <label class="text-[14px] font-medium text-ink-900 mb-2 block">关系开始时间</label>
+              <div class="h-[48px] bg-white rounded-[12px] border border-gray-200 flex items-center px-4">
+                <span class="text-[16px] text-ink-900">2024 年 3 月</span>
+                <i class="fa-solid fa-chevron-down text-ink-600 ml-auto text-[12px]"></i>
+              </div>
+            </div>
+
+            <!-- Stage -->
+            <div class="mb-6">
+              <label class="text-[14px] font-medium text-ink-900 mb-3 block">当前阶段</label>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-4 py-2.5 bg-lavender-100 text-lavender-500 text-[14px] font-medium rounded-full border-2 border-lavender-500">恋爱中</span>
+                <span class="px-4 py-2.5 bg-white text-ink-600 text-[14px] rounded-full border border-gray-200">同居</span>
+                <span class="px-4 py-2.5 bg-white text-ink-600 text-[14px] rounded-full border border-gray-200">长距</span>
+                <span class="px-4 py-2.5 bg-white text-ink-600 text-[14px] rounded-full border border-gray-200">婚姻</span>
+              </div>
+            </div>
+
+            <!-- Concern -->
+            <div class="mb-10">
+              <label class="text-[14px] font-medium text-ink-900 mb-2 block">现在最困扰你的是什么<span class="text-ink-600 font-normal">（可选）</span></label>
+              <div class="bg-white rounded-[12px] border border-gray-200 p-4 min-h-[100px]">
+                <p class="text-[16px] text-ink-600/50 leading-[24px]">比如：他经常临时改变计划，我不确定这是否正常...</p>
+              </div>
+            </div>
+
+            <button class="w-full h-[48px] bg-lavender-500 text-white text-[15px] font-semibold rounded-[16px] mb-3">保存并开始</button>
+            <button class="w-full h-[44px] text-lavender-500 text-[15px] font-semibold">跳过</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P03 — Home -->
+      <section id="p03">
+        <h3 class="text-[14px] font-medium text-ink-600 mb-4">P03 — Home</h3>
+        <div class="phone-frame bg-canvas-50 mx-auto">
+          <div class="screen-inner px-[20px] pt-[56px] pb-[80px]">
+            <!-- Header -->
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <p class="text-[28px] leading-[34px] font-semibold text-ink-900">下午好，小沐</p>
+              </div>
+              <div class="w-10 h-10 rounded-full bg-lavender-100 flex items-center justify-center">
+                <span class="text-[16px] font-semibold text-lavender-500">沐</span>
+              </div>
+            </div>
+
+            <!-- Hero -->
+            <div class="bg-white rounded-[16px] p-5 mb-4">
+              <p class="text-[12px] text-ink-600 mb-1">Mirror AI 已陪伴观察</p>
+              <p class="text-[24px] font-semibold text-lavender-500">312 天</p>
+              <p class="text-[14px] text-ink-600 mt-1">共记录 23 件事 · 发现 4 个模式</p>
+            </div>
+
+            <!-- Quick Record -->
+            <div class="bg-white rounded-[16px] p-4 mb-4 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-lavender-100 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-pen text-lavender-500 text-[14px]"></i>
+              </div>
+              <p class="text-[16px] text-ink-600 flex-1">今天发生了什么？</p>
+              <i class="fa-solid fa-arrow-right text-lavender-500 text-[14px]"></i>
+            </div>
+
+            <!-- AI Observer -->
+            <div class="mb-4">
+              <p class="text-[12px] font-medium text-ink-600 mb-3 uppercase tracking-wide">AI 观察</p>
+              <div class="bg-lavender-100 rounded-[16px] p-4 relative fade-in-anim">
+                <span class="absolute top-3 right-3 text-[10px] font-semibold text-lavender-500 bg-white px-2 py-0.5 rounded-full">AI</span>
+                <p class="text-[14px] leading-[20px] text-ink-900 pr-8">在过去 4 个月中，"临时改变计划"出现了 3 次。每次你的主要情绪都是失望和期待落差。</p>
+                <a class="text-[13px] text-lavender-500 font-medium mt-3 inline-block">查看证据 →</a>
+              </div>
+            </div>
+
+            <!-- Recent Timeline -->
+            <div>
+              <p class="text-[12px] font-medium text-ink-600 mb-3 uppercase tracking-wide">最近记录</p>
+              <div class="bg-white rounded-[16px] p-4">
+                <div class="flex items-start gap-3 py-2.5 border-b border-gray-50">
+                  <div class="w-2 h-2 rounded-full bg-rose-400 mt-2 shrink-0"></div>
+                  <div class="flex-1"><p class="text-[15px] text-ink-900">冲突后再次减少沟通</p><p class="text-[12px] text-ink-600 mt-0.5">06-08 · 沟通 · 不安</p></div>
+                </div>
+                <div class="flex items-start gap-3 py-2.5 border-b border-gray-50">
+                  <div class="w-2 h-2 rounded-full bg-rose-400 mt-2 shrink-0"></div>
+                  <div class="flex-1"><p class="text-[15px] text-ink-900">说会解释但没有后续</p><p class="text-[12px] text-ink-600 mt-0.5">04-27 · 承诺 · 失望</p></div>
+                </div>
+                <div class="flex items-start gap-3 py-2.5">
+                  <div class="w-2 h-2 rounded-full bg-rose-400 mt-2 shrink-0"></div>
+                  <div class="flex-1"><p class="text-[15px] text-ink-900">再次临时改变计划</p><p class="text-[12px] text-ink-600 mt-0.5">03-11 · 陪伴 · 失望</p></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Nav -->
+            <div class="absolute bottom-0 left-0 right-0 h-[80px] bg-white border-t border-gray-100 flex items-center justify-around px-4">
+              <div class="nav-link active"><i class="fa-solid fa-house text-[20px]"></i><span class="text-[10px]">首页</span></div>
+              <div class="nav-link"><i class="fa-solid fa-pen-to-square text-[20px]"></i><span class="text-[10px]">记录</span></div>
+              <div class="nav-link"><i class="fa-solid fa-lightbulb text-[20px]"></i><span class="text-[10px]">洞察</span></div>
+              <div class="nav-link"><i class="fa-solid fa-chart-line text-[20px]"></i><span class="text-[10px]">报告</span></div>
+              <div class="nav-link"><i class="fa-solid fa-user text-[20px]"></i><span class="text-[10px]">我</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- P04 — Record -->
+      <section id="p04">
+        <h3 class="text-[14px] font-medium text-ink-600 mb-4">P04 — Record</h3>
+        <div class="phone-frame bg-canvas-50 mx-auto">
+          <div class="screen-inner px-[20px] pt-[56px] pb-[80px] flex flex-col">
+            <h2 class="text-[18px] leading-[24px] font-semibold text-ink-900 mb-6">今天发生了什么？</h2>
+
+            <!-- Input Area -->
+            <div class="flex-1 bg-white rounded-[16px] p-4 mb-4">
+              <p class="text-[16px] leading-[24px] text-ink-900 mb-2">今天约好了7点一起吃饭，他6点半才说临时要加班，让我自己吃。其实这个月已经是第二次了。我没有生气，但是觉得很失落，感觉自己的时间不被重视。</p>
+            </div>
+
+            <!-- Emotion Chips -->
+            <div class="mb-4">
+              <p class="text-[12px] text-ink-600 mb-2">AI 建议情绪标签</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 bg-lavender-100 text-lavender-500 text-[13px] font-medium rounded-full border border-lavender-500">失望</span>
+                <span class="px-3 py-1.5 bg-lavender-100 text-lavender-500 text-[13px] font-medium rounded-full">失落</span>
+                <span class="px-3 py-1.5 bg-white text-ink-600 text-[13px] rounded-full border border-gray-200">委屈</span>
+                <span class="px-3 py-1.5 bg-white text-ink-600 text-[13px] rounded-full border border-gray-200">愤怒</span>
+                <span class="px-3 py-1.5 bg-white text-ink-600 text-[13px] rounded-full border border-gray-200">+ 自定义</span>
+              </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+              <div class="flex gap-5">
+                <button class="w-[44px] h-[44px] flex items-center justify-center"><i class="fa-solid fa-microphone text-[20px] text-ink-600"></i></button>
+                <button class="w-[44px] h-[44px] flex items-center justify-center"><i class="fa-solid fa-image text-[20px] text-ink-600"></i></button>
+              </div>
+              <button class="px-6 h-[44px] bg-lavender-500 text-white text-[15px] font-semibold rounded-[12px]">保存</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- P05 — Processing -->
+      <section id="p05">
+        <h3 class="text-[14px] font-medium text-ink-600 mb-4">P05 — Processing</h3>
+        <div class="phone-frame bg-canvas-50 mx-auto">
+          <div class="screen-inner flex flex-col items-center justify-center px-[20px]">
+            <div class="text-center">
+              <div class="w-16 h-16 rounded-full bg-lavender-100 flex items-center justify-center mx-auto mb-6">
+                <i class="fa-solid fa-sparkles text-lavender-500 text-[24px]"></i>
+              </div>
+              <h2 class="text-[18px] font-semibold text-ink-900 mb-8">Mirror AI 正在理解这次记录</h2>
+
+              <!-- Steps -->
+              <div class="space-y-5 max-w-[260px] mx-auto text-left mb-8">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-lavender-500 flex items-center justify-center shrink-0"><i class="fa-solid fa-check text-white text-[12px]"></i></div>
+                  <span class="text-[15px] text-ink-900 font-medium">提取事件</span>
+                  <span class="text-[12px] text-green-500 ml-auto">完成</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-lavender-500 flex items-center justify-center shrink-0 pulse-anim"><div class="w-2.5 h-2.5 bg-white rounded-full"></div></div>
+                  <span class="text-[15px] text-lavender-500 font-medium">回看历史</span>
+                  <span class="text-[12px] text-lavender-500 ml-auto">进行中</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center shrink-0"><span class="text-[13px] text-ink-600">3</span></div>
+                  <span class="text-[15px] text-ink-600">更新记忆</span>
+                  <span class="text-[12px] text-ink-600/50 ml-auto">等待</span>
+                </div>
+              </div>
+
+              <p class="text-[14px] text-ink-600">正在与你的历史记录对比...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- P06 — AI Insight -->
+      <section id="p06">
+        <h3 class="text-[14px] font-medium text-ink-600 mb-4">P06 — AI Insight</h3>
+        <div class="phone-frame bg-canvas-50 mx-auto">
+          <div class="screen-inner px-[20px] pt-[56px] pb-[100px]">
+            <!-- Back -->
+            <div class="flex items-center gap-2 mb-5">
+              <i class="fa-solid fa-arrow-left text-ink-600 text-[14px]"></i>
+              <span class="text-[14px] text-ink-600">返回</span>
+            </div>
+
+            <!-- Event Summary -->
+            <div class="bg-white rounded-[16px] p-4 mb-5">
+              <p class="text-[12px] text-ink-600 mb-1">2026-08-10 的记录</p>
+              <p class="text-[16px] leading-[24px] text-ink-900">约好了7点吃饭，6点半说临时加班，这个月第二次临时取消。</p>
+              <div class="flex gap-2 mt-3">
+                <span class="px-2 py-1 bg-lavender-100 text-lavender-500 text-[12px] rounded-full">陪伴</span>
+                <span class="px-2 py-1 bg-rose-400/10 text-rose-400 text-[12px] rounded-full">失望</span>
+              </div>
+            </div>
+
+            <!-- This time vs Past -->
+            <div class="grid grid-cols-2 gap-3 mb-5">
+              <div class="bg-white rounded-[12px] p-3">
+                <p class="text-[12px] font-medium text-ink-600 mb-2">这次</p>
+                <p class="text-[28px] font-semibold text-ink-900">2次</p>
+                <p class="text-[12px] text-ink-600">本月临时取消</p>
+              </div>
+              <div class="bg-lavender-100 rounded-[12px] p-3">
+                <p class="text-[12px] font-medium text-lavender-500 mb-2">历史</p>
+                <p class="text-[28px] font-semibold text-lavender-500">5次</p>
+                <p class="text-[12px] text-lavender-500">过去7个月</p>
+              </div>
+            </div>
+
+            <!-- Evidence -->
+            <div class="mb-5">
+              <p class="text-[12px] font-medium text-ink-600 mb-3 uppercase tracking-wide">历史证据</p>
+              <div class="bg-white rounded-[16px] p-4 space-y-0">
+                <div class="flex items-start gap-3 py-2.5 border-b border-gray-50">
+                  <div class="w-2 h-2 rounded-full bg-rose-400 mt-2 shrink-0"></div>
+                  <div><p class="text-[14px] text-ink-900">临时取消约会</p><p class="text-[12px] text-ink-600">2025-09-18 · 陪伴</p></div>
+                </div>
+                <div class="flex items-start gap-3 py-2.5 border-b border-gray-50">
+                  <div class="w-2 h-2 rounded-full bg-rose-400 mt-2 shrink-0"></div>
+                  <div><p class="text-[14px] text-ink-900">再次临时改变计划</p><p class="text-[12px] text-ink-600">2026-03-11 · 陪伴</p></div>
+                </div>
+                <div class="flex items-start gap-3 py-2.5">
+                  <div class="w-2 h-2 rounded-full bg-rose-400 mt-2 shrink-0"></div>
+                  <div><p class="text-[14px] text-ink-900">说会解释但没有后续</p><p class="text-[12px] text-ink-600">2026-04-27 · 承诺</p></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pattern -->
+            <div class="mb-5">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-3 py-1 bg-lavender-100 text-lavender-500 text-[13px] font-medium rounded-full">陪伴</span>
+                <span class="text-[14px] text-ink-600">第 3 次 · 跨越 4 个月</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-rose-400 text-[14px]">↓</span>
+                <span class="text-[14px] text-rose-400 font-medium">需要关注</span>
+              </div>
+            </div>
+
+            <!-- Reflection -->
+            <div class="bg-lavender-100 rounded-[16px] p-4">
+              <p class="text-[15px] leading-[22px] text-ink-900">你觉得这种情况正在改变吗？</p>
+              <div class="flex gap-2 mt-3">
+                <button class="px-4 py-2 bg-white text-[13px] text-ink-900 rounded-[10px]">是的，有改善</button>
+                <button class="px-4 py-2 bg-white text-[13px] text-ink-900 rounded-[10px]">没有变化</button>
+                <button class="px-4 py-2 bg-white text-[13px] text-ink-900 rounded-[10px]">更严重了</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- P07 — Timeline -->
+      <section id="p07">
+        <h3 class="text-[14px] font-medium text-ink-600 mb-4">P07 — Timeline</h3>
+        <div class="phone-frame bg-canvas-50 mx-auto">
+          <div class="screen-inner px-[20px] pt-[56px] pb-[80px]">
+            <h1 class="text-[24px] leading-[30px] font-semibold text-ink-900 mb-4">时间线</h1>
+
+            <!-- Filters -->
+            <div class="flex gap-2 mb-6 overflow-x-auto">
+              <span class="px-4 py-2 bg-lavender-500 text-white text-[13px] font-medium rounded-full shrink-0">全部</span>
+              <span class="px-4 py-2 bg-white text-ink-600 text-[13px] rounded-full border border-gray-200 shrink-0">沟通</span>
+              <span class="px-4 py-2 bg-white text-ink-600 text-[13px] rounded-full border border-gray-200 shrink-0">承诺</span>
+              <span class="px-4 py-2 bg-white text-ink-600 text-[13px] rounded-full border border-gray-200 shrink-0">陪伴</span>
+            </div>
+
+            <!-- 2026 -->
+            <div class="mb-6">
+              <h2 class="text-[18px] font-semibold text-ink-900 mb-3">2026年</h2>
+              <div class="bg-white rounded-[16px] p-4 space-y-0">
+                <div class="flex items-start gap-3 py-3 border-b border-gray-50">
+                  <div class="flex flex-col items-center gap-1 shrink-0 w-3">
+                    <div class="w-2.5 h-2.5 rounded-full bg-lavender-500"></div>
+                  </div>
+                  <div class="flex-1"><p class="text-[15px] text-ink-900">"其实他从来不会冷处理"</p><p class="text-[12px] text-ink-600 mt-0.5">08-05 · 沟通 · 矛盾</p></div>
+                  <span class="text-[10px] px-1.5 py-0.5 bg-amber-400/15 text-amber-400 rounded font-medium shrink-0">RC</span>
+                </div>
+                <div class="flex items-start gap-3 py-3 border-b border-gray-50">
+                  <div class="flex flex-col items-center gap-1 shrink-0 w-3">
+                    <div class="w-2.5 h-2.5 rounded-full bg-rose-400"></div>
+                  </div>
+                  <div class="flex-1"><p class="text-[15px] text-ink-900">冲突后再次减少沟通</p><p class="text-[12px] text-ink-600 mt-0.5">06-08 · 沟通 · 不安</p></div>
+                </div>
+                <div class="flex items-start gap-3 py-3 border-b border-gray-50">
+                  <div class="flex flex-col items-center gap-1 shrink-0 w-3">
+                    <div class="w-2.5 h-2.5 rounded-full bg-rose-400"></div>
+                  </div>
+                  <div class="flex-1"><p class="text-[15px] text-ink-900">说会解释但没有后续</p><p class="text-[12px] text-ink-600 mt-0.5">04-27 · 承诺 · 失望</p></div>
+                </div>
+                <div class="flex items-start gap-3 py-3">
+                  <div class="flex flex-col items-center gap-1 shrink-0 w-3">
+                    <div class="w-2.5 h-2.5 rounded-full bg-rose-400"></div>
+                  </div>
+                  <div class="flex-1"><p class="text-[15px] text-ink-900">再次临时改变计划</p><p class="text-[12px] text-ink-600 mt-0.5">03-11 · 陪伴 · 失望</p></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2025 -->
+            <div class="mb-6">
+              <h2 class="text-[18px] font-semibold text-ink-900 mb-3">2025年</h2>
+              <div class="bg-white rounded-[16px] p-4 space-y-0">
+                <div class="flex items-start gap-3 py-3 border-b border-gray-50">
+                  <div class="flex flex-col items-center gap-1 shrink-0 w-3">
+                    <div class="w-2.5 h-2.5 rounded-full bg-rose-400"></div>
+                  </div>
+                  <div class="flex-1"><p class="text-[15px] text-ink-900">冲突后超过一天没沟通</p><p class="text-[12px] text-ink-600 mt-0.5">01-15 · 沟通 · 焦虑</p></div>
+                </div>
+                <div class="flex items-start gap-3 py-3 border-b border-gray-50">
+                  <div class="flex flex-col items-center gap-1 shrink-0 w-3">
+                    <div class="w-2.5 h-2.5 rounded-full bg-rose-400"></div>
+                  </div>
+                  <div class="flex-1"><p class="text-[15px] text-ink-900">答应的事没有做到</p><p class="text-[12px] text-ink-600 mt-0.5">11-02 · 承诺 · 委屈</p></div>
+                </div>
+                <div class="flex items-start gap-3 py-3">
+                  <div class="flex flex-col items-center gap-1 shrink-0 w-3">
+                    <div class="w-2.5 h-2.5 rounded-full bg-rose-400"></div>
+                  </div>
+                  <div class="flex-1"><p class="text-[15px] text-ink-900">临时取消约会</p><p class="text-[12px] text-ink-600 mt-0.5">09-18 · 陪伴 · 失望</p></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Nav -->
+            <div class="absolute bottom-0 left-0 right-0 h-[80px] bg-white border-t border-gray-100 flex items-center justify-around px-4">
+              <div class="nav-link"><i class="fa-solid fa-house text-[20px]"></i><span class="text-[10px]">首页</span></div>
+              <div class="nav-link"><i class="fa-solid fa-pen-to-square text-[20px]"></i><span class="text-[10px]">记录</span></div>
+              <div class="nav-link active"><i class="fa-solid fa-lightbulb text-[20px]"></i><span class="text-[10px]">洞察</span></div>
+              <div class="nav-link"><i class="fa-solid fa-chart-line text-[20px]"></i><span class="text-[10px]">报告</span></div>
+              <div class="nav-link"><i class="fa-solid fa-user text-[20px]"></i><span class="text-[10px]">我</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- P08 — Pattern Detail -->
+      <section id="p08">
+        <h3 class="text-[14px] font-medium text-ink-600 mb-4">P08 — Pattern Detail</h3>
+        <div class="phone-frame bg-canvas-50 mx-auto">
+          <div class="screen-inner px-[20px] pt-[56px] pb-[100px]">
+            <!-- Back -->
+            <div class="flex items-center gap-2 mb-5">
+              <i class="fa-solid fa-arrow-left text-ink-600 text-[14px]"></i>
+              <span class="text-[14px] text-ink-600">返回</span>
+            </div>
+
+            <!-- Header -->
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-3 py-1.5 bg-lavender-100 text-lavender-500 text-[13px] font-medium rounded-full">承诺</span>
+            </div>
+            <h1 class="text-[24px] leading-[30px] font-semibold text-ink-900 mb-4">承诺兑现不足</h1>
+
+            <!-- Stats -->
+            <div class="flex gap-4 mb-4">
+              <div class="bg-white rounded-[12px] px-4 py-3 flex-1 text-center">
+                <p class="text-[24px] font-semibold text-ink-900">5次</p>
+                <p class="text-[12px] text-ink-600">出现次数</p>
+              </div>
+              <div class="bg-white rounded-[12px] px-4 py-3 flex-1 text-center">
+                <p class="text-[24px] font-semibold text-ink-900">7个月</p>
+                <p class="text-[12px] text-ink-600">持续时间</p>
+              </div>
+              <div class="bg-white rounded-[12px] px-4 py-3 flex-1 text-center">
+                <p class="text-[24px] font-semibold text-lavender-500">72%</p>
+                <p class="text-[12px] text-ink-600">置信度</p>
+              </div>
+            </div>
+
+            <!-- Trend -->
+            <div class="bg-white rounded-[16px] p-4 mb-5 flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-rose-400/10 flex items-center justify-center">
+                <span class="text-rose-400 text-[16px]">↓</span>
+              </div>
+              <div>
+                <p class="text-[15px] font-medium text-rose-400">频率上升</p>
+                <p class="text-[12px] text-ink-600">近3个月出现更频繁</p>
+              </div>
+            </div>
+
+            <!-- Evidence -->
+            <div class="mb-5">
+              <p class="text-[12px] font-medium text-ink-600 mb-3 uppercase tracking-wide">相关记录</p>
+              <div class="space-y-2">
+                <div class="bg-white rounded-[12px] p-4">
+                  <p class="text-[14px] text-ink-900">答应的事没有做到</p>
+                  <p class="text-[12px] text-ink-600 mt-1">2025-11-02 · 委屈</p>
+                </div>
+                <div class="bg-white rounded-[12px] p-4">
+                  <p class="text-[14px] text-ink-900">说会解释但没有后续</p>
+                  <p class="text-[12px] text-ink-600 mt-1">2026-04-27 · 失望</p>
+                </div>
+                <div class="bg-white rounded-[12px] p-4">
+                  <p class="text-[14px] text-ink-900">再次临时改变计划</p>
+                  <p class="text-[12px] text-ink-600 mt-1">2026-03-11 · 失望</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- CTA -->
+            <button class="w-full h-[48px] bg-lavender-500 text-white text-[15px] font-semibold rounded-[16px]">进入真实性校验</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P09 — Reality Check -->
+      <section id="p09">
+        <h3 class="text-[14px] font-medium text-ink-600 mb-4">P09 — Reality Check</h3>
+        <div class="phone-frame bg-canvas-50 mx-auto">
+          <div class="screen-inner px-[20px] pt-[56px] pb-[100px]">
+            <!-- Back -->
+            <div class="flex items-center gap-2 mb-5">
+              <i class="fa-solid fa-arrow-left text-ink-600 text-[14px]"></i>
+              <span class="text-[14px] text-ink-600">返回</span>
+            </div>
+
+            <!-- Reality Check Card -->
+            <div class="border-l-4 border-amber-400 bg-white rounded-r-[16px] p-5 mb-5">
+              <div class="flex items-center gap-2 mb-2">
+                <div class="w-5 h-5 rounded-full bg-amber-400/20 flex items-center justify-center"><i class="fa-solid fa-eye text-amber-400 text-[10px]"></i></div>
+                <p class="text-[12px] font-medium text-amber-400">Reality Check</p>
+              </div>
+              <h2 class="text-[18px] font-semibold text-ink-900 leading-[24px]">我注意到一个值得回看的地方</h2>
+            </div>
+
+            <!-- Side by Side -->
+            <div class="grid grid-cols-2 gap-3 mb-5">
+              <div class="bg-white rounded-[12px] p-3">
+                <p class="text-[12px] font-medium text-ink-600 mb-2">本次描述</p>
+                <p class="text-[14px] leading-[20px] text-ink-900">"其实他从来不会冷处理"</p>
+              </div>
+              <div class="bg-lavender-100 rounded-[12px] p-3">
+                <p class="text-[12px] font-medium text-lavender-500 mb-2">历史记录中</p>
+                <p class="text-[14px] leading-[20px] text-ink-900">3 条相关记录</p>
+              </div>
+            </div>
+
+            <!-- Historical entries -->
+            <div class="bg-white rounded-[16px] p-4 mb-5 space-y-0">
+              <div class="py-2.5 border-b border-gray-50">
+                <p class="text-[14px] text-ink-900">冲突后超过一天没沟通</p>
+                <p class="text-[12px] text-ink-600 mt-0.5">2026-01-15 · 焦虑</p>
+              </div>
+              <div class="py-2.5 border-b border-gray-50">
+                <p class="text-[14px] text-ink-900">冲突后再次减少沟通</p>
+                <p class="text-[12px] text-ink-600 mt-0.5">2026-06-08 · 不安</p>
+              </div>
+              <div class="py-2.5">
+                <p class="text-[14px] text-ink-900">说会解释但没有后续</p>
+                <p class="text-[12px] text-ink-600 mt-0.5">2026-04-27 · 失望</p>
+              </div>
+            </div>
+
+            <!-- Note -->
+            <p class="text-[13px] italic text-ink-600 leading-[20px] mb-6">这不是判断，只是让你有机会重新看看。</p>
+
+            <!-- Actions -->
+            <div class="space-y-2">
+              <button class="w-full h-[48px] bg-white border border-gray-200 text-[15px] text-ink-900 font-medium rounded-[16px]">查看相关记录</button>
+              <button class="w-full h-[48px] bg-white border border-gray-200 text-[15px] text-ink-900 font-medium rounded-[16px]">这不是我的意思（纠正）</button>
+              <button class="w-full h-[44px] text-[15px] text-ink-600 font-medium">暂不判断</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- P10 — Risk Insight -->
+      <section id="p10">
+        <h3 class="text-[14px] font-medium text-ink-600 mb-4">P10 — Risk Insight</h3>
+        <div class="phone-frame bg-canvas-50 mx-auto">
+          <div class="screen-inner px-[20px] pt-[56px] pb-[100px]">
+            <!-- Back -->
+            <div class="flex items-center gap-2 mb-5">
+              <i class="fa-solid fa-arrow-left text-ink-600 text-[14px]"></i>
+              <span class="text-[14px] text-ink-600">返回</span>
+            </div>
+
+            <!-- Risk Badge -->
+            <div class="flex items-center gap-2 mb-3">
+              <div class="px-3 py-1.5 bg-amber-400/15 rounded-full flex items-center gap-1.5">
+                <div class="w-2 h-2 rounded-full bg-amber-400"></div>
+                <span class="text-[13px] font-medium text-amber-400">明显值得关注</span>
+              </div>
+            </div>
+
+            <h1 class="text-[24px] leading-[30px] font-semibold text-ink-900 mb-4">冲突后回避模式</h1>
+
+            <!-- Disclaimer -->
+            <div class="bg-canvas-50 border border-gray-200 rounded-[12px] p-3 mb-5 flex items-start gap-2">
+              <i class="fa-solid fa-info-circle text-ink-600 text-[12px] mt-0.5"></i>
+              <p class="text-[12px] text-ink-600 leading-[18px]">来自你的记录，不是诊断。这些信息仅供你自己参考。</p>
+            </div>
+
+            <!-- Evidence Cards -->
+            <div class="space-y-2 mb-5">
+              <div class="bg-white rounded-[12px] p-4">
+                <p class="text-[14px] text-ink-900">冲突后超过一天没沟通</p>
+                <p class="text-[12px] text-ink-600 mt-1">2026-01-15 · 焦虑 · 候选模式</p>
+              </div>
+              <div class="bg-white rounded-[12px] p-4">
+                <p class="text-[14px] text-ink-900">冲突后再次减少沟通</p>
+                <p class="text-[12px] text-ink-600 mt-1">2026-06-08 · 不安 · 冲突后回避</p>
+              </div>
+              <div class="bg-white rounded-[12px] p-4">
+                <p class="text-[14px] text-ink-900">说会解释但没有后续</p>
+                <p class="text-[12px] text-ink-600 mt-1">2026-04-27 · 失望 · 承诺兑现不足</p>
+              </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="bg-white rounded-[16px] p-4 mb-6">
+              <div class="grid grid-cols-3 gap-4 text-center">
+                <div>
+                  <p class="text-[20px] font-semibold text-ink-900">4次/季</p>
+                  <p class="text-[12px] text-ink-600">频率</p>
+                </div>
+                <div>
+                  <p class="text-[20px] font-semibold text-ink-900">6个月</p>
+                  <p class="text-[12px] text-ink-600">持续</p>
+                </div>
+                <div>
+                  <p class="text-[20px] font-semibold text-amber-400">高焦虑</p>
+                  <p class="text-[12px] text-ink-600">用户影响</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="space-y-2">
+              <button class="w-full h-[48px] bg-white border border-gray-200 text-[15px] text-ink-900 font-medium rounded-[16px]">查看原始记录</button>
+              <button class="w-full h-[48px] bg-lavender-500 text-white text-[15px] font-semibold rounded-[16px]">需要支持资源</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- P11 — Report -->
+      <section id="p11">
+        <h3 class="text-[14px] font-medium text-ink-600 mb-4">P11 — Report</h3>
+        <div class="phone-frame bg-canvas-50 mx-auto">
+          <div class="screen-inner px-[20px] pt-[56px] pb-[80px]">
+            <h1 class="text-[24px] leading-[30px] font-semibold text-ink-900 mb-4">关系报告</h1>
+
+            <!-- Period Toggle -->
+            <div class="flex bg-white rounded-[12px] p-1 mb-6">
+              <button class="flex-1 py-2 text-[14px] font-medium bg-lavender-500 text-white rounded-[10px]">月度</button>
+              <button class="flex-1 py-2 text-[14px] text-ink-600">季度</button>
+              <button class="flex-1 py-2 text-[14px] text-ink-600">年度</button>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-2 gap-3 mb-6">
+              <div class="bg-white rounded-[16px] p-4">
+                <p class="text-[28px] font-semibold text-ink-900">12</p>
+                <p class="text-[13px] text-ink-600">记录次数</p>
+              </div>
+              <div class="bg-white rounded-[16px] p-4">
+                <p class="text-[28px] font-semibold text-ink-900">4</p>
+                <p class="text-[13px] text-ink-600">涉及主题</p>
+              </div>
+              <div class="bg-white rounded-[16px] p-4">
+                <p class="text-[28px] font-semibold text-ink-900">6</p>
+                <p class="text-[13px] text-ink-600">情绪类型</p>
+              </div>
+              <div class="bg-white rounded-[16px] p-4">
+                <p class="text-[28px] font-semibold text-lavender-500">2</p>
+                <p class="text-[13px] text-ink-600">模式变化</p>
+              </div>
+            </div>
+
+            <!-- Trend per topic -->
+            <div class="mb-5">
+              <p class="text-[12px] font-medium text-ink-600 mb-3 uppercase tracking-wide">主题趋势</p>
+              <div class="bg-white rounded-[16px] p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 bg-lavender-100 text-lavender-500 text-[12px] rounded-full">沟通</span>
+                    <span class="text-[14px] text-ink-900">3 次记录</span>
+                  </div>
+                  <div class="flex items-center gap-1"><span class="text-rose-400 text-[13px]">↓</span><span class="text-[12px] text-rose-400">需要关注</span></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 bg-lavender-100 text-lavender-500 text-[12px] rounded-full">承诺</span>
+                    <span class="text-[14px] text-ink-900">2 次记录</span>
+                  </div>
+                  <div class="flex items-center gap-1"><span class="text-ink-600 text-[13px]">→</span><span class="text-[12px] text-ink-600">稳定</span></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 bg-lavender-100 text-lavender-500 text-[12px] rounded-full">陪伴</span>
+                    <span class="text-[14px] text-ink-900">4 次记录</span>
+                  </div>
+                  <div class="flex items-center gap-1"><span class="text-green-500 text-[13px]">↑</span><span class="text-[12px] text-green-500">改善中</span></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 bg-lavender-100 text-lavender-500 text-[12px] rounded-full">冲突修复</span>
+                    <span class="text-[14px] text-ink-900">3 次记录</span>
+                  </div>
+                  <div class="flex items-center gap-1"><span class="text-ink-600 text-[13px]">→</span><span class="text-[12px] text-ink-600">稳定</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI Insight -->
+            <div class="bg-lavender-100 rounded-[16px] p-4 relative fade-in-anim">
+              <span class="absolute top-3 right-3 text-[10px] font-semibold text-lavender-500 bg-white px-2 py-0.5 rounded-full">AI</span>
+              <p class="text-[14px] leading-[20px] text-ink-900 pr-8">本月"陪伴"类事件有改善迹象：最近一次约会被取消后，他主动提出了补救方案。这是首次出现这种变化。</p>
+              <a class="text-[13px] text-lavender-500 font-medium mt-3 inline-block">查看证据 →</a>
+            </div>
+
+            <!-- Bottom Nav -->
+            <div class="absolute bottom-0 left-0 right-0 h-[80px] bg-white border-t border-gray-100 flex items-center justify-around px-4">
+              <div class="nav-link"><i class="fa-solid fa-house text-[20px]"></i><span class="text-[10px]">首页</span></div>
+              <div class="nav-link"><i class="fa-solid fa-pen-to-square text-[20px]"></i><span class="text-[10px]">记录</span></div>
+              <div class="nav-link"><i class="fa-solid fa-lightbulb text-[20px]"></i><span class="text-[10px]">洞察</span></div>
+              <div class="nav-link active"><i class="fa-solid fa-chart-line text-[20px]"></i><span class="text-[10px]">报告</span></div>
+              <div class="nav-link"><i class="fa-solid fa-user text-[20px]"></i><span class="text-[10px]">我</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- P12 — Year Review -->
+      <section id="p12">
+        <h3 class="text-[14px] font-medium text-ink-600 mb-4">P12 — Year Review</h3>
+        <div class="phone-frame bg-canvas-50 mx-auto">
+          <div class="screen-inner px-[20px] pt-[56px] pb-[100px]">
+            <!-- Back -->
+            <div class="flex items-center gap-2 mb-5">
+              <i class="fa-solid fa-arrow-left text-ink-600 text-[14px]"></i>
+              <span class="text-[14px] text-ink-600">返回</span>
+            </div>
+
+            <!-- Hero -->
+            <div class="bg-white rounded-[16px] p-5 mb-5 text-center">
+              <p class="text-[12px] text-ink-600 mb-1">年度回顾</p>
+              <h1 class="text-[22px] font-semibold text-ink-900">2025年9月 — 2026年8月</h1>
+              <p class="text-[14px] text-ink-600 mt-2">共 23 条记录 · 4 个模式 · 312 天</p>
+            </div>
+
+            <!-- 12-month strip -->
+            <div class="bg-white rounded-[16px] p-4 mb-5">
+              <p class="text-[12px] font-medium text-ink-600 mb-3">记录频率</p>
+              <div class="flex items-end gap-1.5 h-[60px]">
+                <div class="flex-1 flex flex-col items-center justify-end gap-1">
+                  <div class="w-full bg-lavender-500/30 rounded-t-sm" style="height:20px"></div>
+                  <span class="text-[9px] text-ink-600">9</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-end gap-1">
+                  <div class="w-full bg-lavender-500/20 rounded-t-sm" style="height:8px"></div>
+                  <span class="text-[9px] text-ink-600">10</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-end gap-1">
+                  <div class="w-full bg-lavender-500/40 rounded-t-sm" style="height:24px"></div>
+                  <span class="text-[9px] text-ink-600">11</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-end gap-1">
+                  <div class="w-full bg-lavender-500/15 rounded-t-sm" style="height:6px"></div>
+                  <span class="text-[9px] text-ink-600">12</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-end gap-1">
+                  <div class="w-full bg-lavender-500/50 rounded-t-sm" style="height:32px"></div>
+                  <span class="text-[9px] text-ink-600">1</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-end gap-1">
+                  <div class="w-full bg-lavender-500/20 rounded-t-sm" style="height:10px"></div>
+                  <span class="text-[9px] text-ink-600">2</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-end gap-1">
+                  <div class="w-full bg-lavender-500/45 rounded-t-sm" style="height:28px"></div>
+                  <span class="text-[9px] text-ink-600">3</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-end gap-1">
+                  <div class="w-full bg-lavender-500/50 rounded-t-sm" style="height:30px"></div>
+                  <span class="text-[9px] text-ink-600">4</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-end gap-1">
+                  <div class="w-full bg-lavender-500/20 rounded-t-sm" style="height:12px"></div>
+                  <span class="text-[9px] text-ink-600">5</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-end gap-1">
+                  <div class="w-full bg-lavender-500/60 rounded-t-sm" style="height:36px"></div>
+                  <span class="text-[9px] text-ink-600">6</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-end gap-1">
+                  <div class="w-full bg-lavender-500/25 rounded-t-sm" style="height:14px"></div>
+                  <span class="text-[9px] text-ink-600">7</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-end gap-1">
+                  <div class="w-full bg-lavender-500/70 rounded-t-sm" style="height:42px"></div>
+                  <span class="text-[9px] text-ink-600">8</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pattern Evolution -->
+            <div class="mb-5">
+              <p class="text-[12px] font-medium text-ink-600 mb-3 uppercase tracking-wide">模式演变</p>
+              <div class="space-y-2">
+                <div class="bg-white rounded-[12px] p-4">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 bg-lavender-100 text-lavender-500 text-[12px] rounded-full">陪伴</span>
+                      <span class="text-[14px] text-ink-900">临时改变计划</span>
+                    </div>
+                    <div class="flex items-center gap-1"><span class="text-green-500">↑</span><span class="text-[12px] text-green-500">改善</span></div>
+                  </div>
+                  <p class="text-[12px] text-ink-600 mt-1">频率从每月1次降至每季1次</p>
+                </div>
+                <div class="bg-white rounded-[12px] p-4">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 bg-lavender-100 text-lavender-500 text-[12px] rounded-full">承诺</span>
+                      <span class="text-[14px] text-ink-900">承诺兑现不足</span>
+                    </div>
+                    <div class="flex items-center gap-1"><span class="text-ink-600">→</span><span class="text-[12px] text-ink-600">稳定</span></div>
+                  </div>
+                  <p class="text-[12px] text-ink-600 mt-1">频率未变，但你的情绪反应有减弱</p>
+                </div>
+                <div class="bg-white rounded-[12px] p-4">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 bg-lavender-100 text-lavender-500 text-[12px] rounded-full">沟通</span>
+                      <span class="text-[14px] text-ink-900">冲突后回避</span>
+                    </div>
+                    <div class="flex items-center gap-1"><span class="text-rose-400">↓</span><span class="text-[12px] text-rose-400">关注</span></div>
+                  </div>
+                  <p class="text-[12px] text-ink-600 mt-1">近3个月出现频率上升</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Observations -->
+            <div class="mb-5">
+              <p class="text-[12px] font-medium text-ink-600 mb-3 uppercase tracking-wide">你在这一年的变化</p>
+              <div class="bg-lavender-100 rounded-[16px] p-4 space-y-3">
+                <div class="flex items-start gap-2">
+                  <span class="text-lavender-500 text-[14px] shrink-0">1.</span>
+                  <p class="text-[14px] leading-[20px] text-ink-900">你对"临时改变计划"的情绪反应从愤怒逐渐转为平静的失望，表明你在这方面建立了更多的自我认知。</p>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="text-lavender-500 text-[14px] shrink-0">2.</span>
+                  <p class="text-[14px] leading-[20px] text-ink-900">当冲突出现后的"沉默期"拉长时，你开始主动记录而非等待，记录频率在这些时期明显上升。</p>
+                </div>
+              </div>
+            </div>
+
+            <button class="w-full h-[48px] bg-lavender-500 text-white text-[15px] font-semibold rounded-[16px]">回看证据</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- P13 — Me & Privacy -->
+      <section id="p13">
+        <h3 class="text-[14px] font-medium text-ink-600 mb-4">P13 — Me & Privacy</h3>
+        <div class="phone-frame bg-canvas-50 mx-auto">
+          <div class="screen-inner px-[20px] pt-[56px] pb-[80px]">
+            <!-- Profile -->
+            <div class="flex items-center gap-4 mb-8">
+              <div class="w-14 h-14 rounded-full bg-lavender-100 flex items-center justify-center">
+                <span class="text-[22px] font-semibold text-lavender-500">沐</span>
+              </div>
+              <div>
+                <p class="text-[18px] font-semibold text-ink-900">小沐</p>
+                <p class="text-[13px] text-ink-600">已使用 312 天</p>
+              </div>
+            </div>
+
+            <!-- Data Management -->
+            <div class="mb-6">
+              <p class="text-[12px] font-medium text-ink-600 mb-3 uppercase tracking-wide">数据管理</p>
+              <div class="bg-white rounded-[16px] overflow-hidden">
+                <div class="flex items-center justify-between px-4 py-4 border-b border-gray-50">
+                  <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-download text-[16px] text-ink-600"></i>
+                    <span class="text-[15px] text-ink-900">导出我的记录</span>
+                  </div>
+                  <i class="fa-solid fa-chevron-right text-[12px] text-ink-600"></i>
+                </div>
+                <div class="flex items-center justify-between px-4 py-4 border-b border-gray-50">
+                  <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-trash text-[16px] text-red-500"></i>
+                    <span class="text-[15px] text-ink-900">删除所有数据</span>
+                  </div>
+                  <i class="fa-solid fa-chevron-right text-[12px] text-ink-600"></i>
+                </div>
+                <div class="flex items-center justify-between px-4 py-4">
+                  <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-brain text-[16px] text-lavender-500"></i>
+                    <span class="text-[15px] text-ink-900">Memory 管理</span>
+                  </div>
+                  <i class="fa-solid fa-chevron-right text-[12px] text-ink-600"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Privacy -->
+            <div class="mb-6">
+              <p class="text-[12px] font-medium text-ink-600 mb-3 uppercase tracking-wide">隐私设置</p>
+              <div class="bg-white rounded-[16px] overflow-hidden">
+                <div class="flex items-center justify-between px-4 py-4 border-b border-gray-50">
+                  <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-camera text-[16px] text-ink-600"></i>
+                    <span class="text-[15px] text-ink-900">截图保护</span>
+                  </div>
+                  <div class="w-[44px] h-[26px] bg-lavender-500 rounded-full relative">
+                    <div class="absolute right-1 top-1 w-[18px] h-[18px] bg-white rounded-full shadow-sm"></div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between px-4 py-4">
+                  <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-video text-[16px] text-ink-600"></i>
+                    <span class="text-[15px] text-ink-900">屏幕录制提示</span>
+                  </div>
+                  <div class="w-[44px] h-[26px] bg-lavender-500 rounded-full relative">
+                    <div class="absolute right-1 top-1 w-[18px] h-[18px] bg-white rounded-full shadow-sm"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- About -->
+            <div class="mb-6">
+              <p class="text-[12px] font-medium text-ink-600 mb-3 uppercase tracking-wide">关于</p>
+              <div class="bg-white rounded-[16px] overflow-hidden">
+                <div class="flex items-center justify-between px-4 py-4 border-b border-gray-50">
+                  <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-info-circle text-[16px] text-ink-600"></i>
+                    <span class="text-[15px] text-ink-900">版本 2.0</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between px-4 py-4">
+                  <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-shield-halved text-[16px] text-ink-600"></i>
+                    <span class="text-[15px] text-ink-900">隐私政策</span>
+                  </div>
+                  <i class="fa-solid fa-chevron-right text-[12px] text-ink-600"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Nav -->
+            <div class="absolute bottom-0 left-0 right-0 h-[80px] bg-white border-t border-gray-100 flex items-center justify-around px-4">
+              <div class="nav-link"><i class="fa-solid fa-house text-[20px]"></i><span class="text-[10px]">首页</span></div>
+              <div class="nav-link"><i class="fa-solid fa-pen-to-square text-[20px]"></i><span class="text-[10px]">记录</span></div>
+              <div class="nav-link"><i class="fa-solid fa-lightbulb text-[20px]"></i><span class="text-[10px]">洞察</span></div>
+              <div class="nav-link"><i class="fa-solid fa-chart-line text-[20px]"></i><span class="text-[10px]">报告</span></div>
+              <div class="nav-link active"><i class="fa-solid fa-user text-[20px]"></i><span class="text-[10px]">我</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+</body>
+<script>if (window.lucide) lucide.createIcons();</script>
+</html>
