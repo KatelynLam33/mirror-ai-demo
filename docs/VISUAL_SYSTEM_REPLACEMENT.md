@@ -58,4 +58,8 @@ npm run build # 产物到 dist/
 - 首页「最近记录」列表卡：`.list-card` 增加 `overflow: hidden`，行内容与卡片 24px 圆角统一裁切，消除方角溢出。
 - 「我 → 关于」移除「重新观看引导页」行；改为**每次刷新 / 重新进入网址都先展示引导页**，从引导页点击「开始」进入 app（新访客走背景设置，老访客直接回首页）。
 - 新增 `vite.config.js`：`preview/server.allowedHosts: true`，允许通过自定义域名与隧道访问（部署所需）。
-- 部署：生产构建 `dist/` 通过 tunnelmole 公网隧道发布（本会话后台进程期间有效）。
+- 部署（GitHub Pages 托管）：
+  - 仓库：https://github.com/KatelynLam33/mirror-ai-demo（main = 完整源码，gh-pages = 构建产物）
+  - 线上地址：**https://katelynlam33.github.io/mirror-ai-demo/**（永久有效，陌生人可直接访问）
+  - 构建配置：`vite.config.js` 使用 `base: './'`（相对路径适配 Pages 子路径），全部图片资源改用 `import.meta.env.BASE_URL` 前缀。
+  - 更新方式：改代码 → `npm run build` → 把 `dist/*` 提交到 `gh-pages` 分支并推送，GitHub 自动发布。
